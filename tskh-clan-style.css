@@ -1,0 +1,965 @@
+/* TSKH Clan Website - Ultra Professional Yellow & Black Theme */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-yellow: #FFD700;
+    --dark-yellow: #FFA500;
+    --light-yellow: #FFED4E;
+    --black: #000000;
+    --dark-gray: #1a1a1a;
+    --medium-gray: #2d2d2d;
+    --light-gray: #404040;
+    --white: #ffffff;
+    --accent-gold: #FFC107;
+    --shadow-yellow: rgba(255, 215, 0, 0.3);
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease-out;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--medium-gray);
+    border-top: 4px solid var(--primary-yellow);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-screen h2 {
+    color: var(--primary-yellow);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    letter-spacing: 3px;
+}
+
+/* Header & Navigation */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary-yellow);
+}
+
+.navbar {
+    padding: 1rem 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.5rem;
+    color: var(--primary-yellow);
+    text-shadow: 0 0 20px var(--shadow-yellow);
+    letter-spacing: 3px;
+}
+
+.logo-subtitle {
+    font-size: 0.8rem;
+    color: var(--dark-yellow);
+    letter-spacing: 2px;
+    margin-top: -5px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--primary-yellow);
+    text-shadow: 0 0 10px var(--shadow-yellow);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-yellow);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--primary-yellow);
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    z-index: 2;
+    position: relative;
+}
+
+.hero-text {
+    animation: slideInLeft 1s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-title {
+    margin-bottom: 1rem;
+}
+
+.tskh-main {
+    display: block;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 6rem;
+    color: var(--primary-yellow);
+    text-shadow: 0 0 30px var(--shadow-yellow);
+    line-height: 1;
+}
+
+.tskh-sub {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--dark-yellow);
+    letter-spacing: 3px;
+    margin-top: 0.5rem;
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    color: var(--light-yellow);
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid var(--primary-yellow);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.stat:hover {
+    background: rgba(255, 215, 0, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow-yellow);
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-yellow);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--dark-yellow);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    color: var(--black);
+    box-shadow: 0 5px 20px var(--shadow-yellow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px var(--shadow-yellow);
+    background: linear-gradient(45deg, var(--dark-yellow), var(--primary-yellow));
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary-yellow);
+    border: 2px solid var(--primary-yellow);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-yellow);
+    color: var(--black);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px var(--shadow-yellow);
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    opacity: 0.1;
+}
+
+.hexagon-grid {
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(30deg, var(--primary-yellow) 12%, transparent 12.5%, transparent 87%, var(--primary-yellow) 87.5%, var(--primary-yellow)),
+        linear-gradient(150deg, var(--primary-yellow) 12%, transparent 12.5%, transparent 87%, var(--primary-yellow) 87.5%, var(--primary-yellow)),
+        linear-gradient(30deg, var(--primary-yellow) 12%, transparent 12.5%, transparent 87%, var(--primary-yellow) 87.5%, var(--primary-yellow)),
+        linear-gradient(150deg, var(--primary-yellow) 12%, transparent 12.5%, transparent 87%, var(--primary-yellow) 87.5%, var(--primary-yellow));
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+}
+
+/* Section Styles */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 5rem 0;
+}
+
+.section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    color: var(--primary-yellow);
+    text-align: center;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 20px var(--shadow-yellow);
+    letter-spacing: 2px;
+}
+
+/* About Section */
+.about {
+    background: var(--dark-gray);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    color: var(--white);
+}
+
+.clan-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.value-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid var(--primary-yellow);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.value-item:hover {
+    background: rgba(255, 215, 0, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow-yellow);
+}
+
+.value-item i {
+    font-size: 2rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1rem;
+}
+
+.value-item h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    color: var(--primary-yellow);
+    margin-bottom: 0.5rem;
+}
+
+.value-item p {
+    color: var(--dark-yellow);
+    font-size: 0.9rem;
+}
+
+.clan-emblem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.emblem-circle {
+    width: 200px;
+    height: 200px;
+    border: 4px solid var(--primary-yellow);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+    box-shadow: 0 0 50px var(--shadow-yellow);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.emblem-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    color: var(--primary-yellow);
+    text-shadow: 0 0 20px var(--shadow-yellow);
+}
+
+/* Members Section */
+.members {
+    background: var(--black);
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.member-card {
+    background: var(--dark-gray);
+    border: 2px solid var(--primary-yellow);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px var(--shadow-yellow);
+}
+
+.member-card.leader {
+    border-color: var(--accent-gold);
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), var(--dark-gray));
+}
+
+.member-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--primary-yellow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    color: var(--black);
+}
+
+.member-card.leader .member-avatar {
+    background: var(--accent-gold);
+    box-shadow: 0 0 30px var(--shadow-yellow);
+}
+
+.member-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    color: var(--primary-yellow);
+    margin-bottom: 0.5rem;
+}
+
+.member-role {
+    color: var(--dark-yellow);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.member-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.member-stats .stat {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid var(--primary-yellow);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--dark-yellow);
+}
+
+.member-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-gold);
+    color: var(--black);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.member-card.placeholder {
+    border-style: dashed;
+    opacity: 0.7;
+}
+
+.claim-spot-btn {
+    background: var(--primary-yellow);
+    color: var(--black);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.claim-spot-btn:hover {
+    background: var(--dark-yellow);
+    transform: scale(1.05);
+}
+
+/* Requirements Section */
+.requirements {
+    background: var(--dark-gray);
+}
+
+.requirements-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.requirement-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid var(--primary-yellow);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.requirement-item:hover {
+    background: rgba(255, 215, 0, 0.15);
+    transform: translateX(10px);
+}
+
+.requirement-item i {
+    font-size: 1.5rem;
+    color: var(--primary-yellow);
+    margin-top: 0.2rem;
+}
+
+.requirement-text h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.3rem;
+    color: var(--primary-yellow);
+    margin-bottom: 0.5rem;
+}
+
+.requirement-text p {
+    color: var(--dark-yellow);
+    font-size: 0.95rem;
+}
+
+.requirements-cta {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 215, 0, 0.1);
+    border: 2px solid var(--primary-yellow);
+    border-radius: 15px;
+}
+
+.cta-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+
+/* Contact Section */
+.contact {
+    background: var(--black);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.contact-info {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--dark-gray);
+    border: 1px solid var(--primary-yellow);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow-yellow);
+}
+
+.contact-item i {
+    font-size: 2rem;
+    color: var(--primary-yellow);
+}
+
+.contact-item h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    color: var(--primary-yellow);
+    margin-bottom: 0.3rem;
+}
+
+.contact-item p {
+    color: var(--dark-yellow);
+}
+
+.contact-form {
+    background: var(--dark-gray);
+    padding: 2rem;
+    border: 2px solid var(--primary-yellow);
+    border-radius: 15px;
+}
+
+.contact-form h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--black);
+    border: 1px solid var(--primary-yellow);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--dark-yellow);
+    box-shadow: 0 0 10px var(--shadow-yellow);
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark-gray);
+    padding: 2rem 0;
+    border-top: 2px solid var(--primary-yellow);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-logo .logo-text {
+    font-size: 2rem;
+}
+
+.footer-logo .logo-subtitle {
+    font-size: 0.7rem;
+}
+
+.footer-text {
+    text-align: center;
+}
+
+.footer-text p {
+    color: var(--dark-yellow);
+    margin-bottom: 0.5rem;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-yellow);
+    color: var(--black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: var(--dark-yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow-yellow);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--dark-gray);
+    margin: 5% auto;
+    padding: 2rem;
+    border: 2px solid var(--primary-yellow);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 20px 60px var(--shadow-yellow);
+}
+
+.close-modal {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    font-size: 2rem;
+    color: var(--primary-yellow);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    color: var(--dark-yellow);
+    transform: scale(1.2);
+}
+
+.modal-content h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.modal-content p {
+    color: var(--dark-yellow);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#modalTestForm input,
+#modalTestForm textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--black);
+    border: 1px solid var(--primary-yellow);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+}
+
+#modalTestForm input:focus,
+#modalTestForm textarea:focus {
+    outline: none;
+    border-color: var(--dark-yellow);
+    box-shadow: 0 0 10px var(--shadow-yellow);
+}
+
+#modalTestForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: rgba(0, 0, 0, 0.95);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 2rem 0;
+        border-bottom: 2px solid var(--primary-yellow);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .tskh-main {
+        font-size: 4rem;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .about-content,
+    .requirements-content,
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .clan-values {
+        grid-template-columns: 1fr;
+    }
+
+    .members-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .tskh-main {
+        font-size: 3rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .member-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-yellow);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-yellow);
+}
+
+/* Selection Styling */
+::selection {
+    background: var(--primary-yellow);
+    color: var(--black);
+}
+
+::-moz-selection {
+    background: var(--primary-yellow);
+    color: var(--black);
+}
